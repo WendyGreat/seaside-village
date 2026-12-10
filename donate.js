@@ -143,6 +143,12 @@
     if (closeBtn) { closeBtn.title = t('donate.close'); closeBtn.setAttribute('aria-label', t('donate.close')); }
     var pp = dlg.querySelector('.donate-paypal');
     if (pp) pp.setAttribute('aria-label', 'PayPal · ' + t('donate.btn'));
+    /* PayPal 横幅按语言换图：中文用中文版，其它语言用英文版 */
+    var ppImg = dlg.querySelector('.donate-paypal img');
+    if (ppImg) {
+      var lang = (window.I18N && window.I18N.lang) ? String(window.I18N.lang) : 'en';
+      ppImg.src = IMG + (lang === 'zh' ? 'donate-paypal.png' : 'donate-paypal-en.png');
+    }
   }
   renderText();
   if (window.I18N && typeof window.I18N.onChange === 'function') window.I18N.onChange(renderText);
